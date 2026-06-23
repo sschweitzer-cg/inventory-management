@@ -382,5 +382,101 @@
     "unit_cost": 185.50,
     "location": "Warehouse C-11",
     "last_updated": "2025-09-21T15:20:00"
+  },
+  {
+    "id": "33",
+    "sku": "WDG-001",
+    "name": "Industrial Widget Type A",
+    "category": "Actuators",
+    "warehouse": "San Francisco",
+    "quantity_on_hand": 300,
+    "reorder_point": 100,
+    "unit_cost": 45.00,
+    "location": "Warehouse A-18",
+    "last_updated": "2025-09-30T10:30:00"
+  },
+  {
+    "id": "34",
+    "sku": "GSK-203",
+    "name": "Gasket Set Standard",
+    "category": "Actuators",
+    "warehouse": "London",
+    "quantity_on_hand": 500,
+    "reorder_point": 150,
+    "unit_cost": 8.50,
+    "location": "Warehouse B-18",
+    "last_updated": "2025-09-30T10:30:00"
+  },
+  {
+    "id": "35",
+    "sku": "FLT-405",
+    "name": "Oil Filter Cartridge",
+    "category": "Actuators",
+    "warehouse": "Tokyo",
+    "quantity_on_hand": 800,
+    "reorder_point": 200,
+    "unit_cost": 12.00,
+    "location": "Warehouse C-12",
+    "last_updated": "2025-09-30T10:30:00"
+  },
+  {
+    "id": "36",
+    "sku": "BRG-102",
+    "name": "Steel Bearing Assembly",
+    "category": "Actuators",
+    "warehouse": "San Francisco",
+    "quantity_on_hand": 150,
+    "reorder_point": 50,
+    "unit_cost": 95.00,
+    "location": "Warehouse A-19",
+    "last_updated": "2025-09-30T10:30:00"
+  },
+  {
+    "id": "37",
+    "sku": "VLV-506",
+    "name": "Pressure Relief Valve",
+    "category": "Actuators",
+    "warehouse": "London",
+    "quantity_on_hand": 120,
+    "reorder_point": 40,
+    "unit_cost": 220.00,
+    "location": "Warehouse B-19",
+    "last_updated": "2025-09-30T10:30:00"
+  },
+  {
+    "id": "38",
+    "sku": "SNR-420",
+    "name": "Vibration Sensor",
+    "category": "Sensors",
+    "warehouse": "Tokyo",
+    "quantity_on_hand": 180,
+    "reorder_point": 60,
+    "unit_cost": 38.00,
+    "location": "Warehouse C-13",
+    "last_updated": "2025-09-30T10:30:00"
+  },
+  {
+    "id": "39",
+    "sku": "CTL-330",
+    "name": "PLC Controller Module",
+    "category": "Controllers",
+    "warehouse": "San Francisco",
+    "quantity_on_hand": 95,
+    "reorder_point": 30,
+    "unit_cost": 150.00,
+    "location": "Warehouse A-20",
+    "last_updated": "2025-09-30T10:30:00"
+  },
+  {
+    "id": "40",
+    "sku": "MTR-304",
+    "name": "Electric Motor 5HP",
+    "category": "Actuators",
+    "warehouse": "London",
+    "quantity_on_hand": 50,
+    "reorder_point": 20,
+    "unit_cost": 425.00,
+    "location": "Warehouse B-20",
+    "last_updated": "2025-09-30T10:30:00"
   }
 ]
