@@ -1,8 +1,10 @@
+import uuid
+from datetime import date, timedelta
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from typing import List, Optional
 from pydantic import BaseModel
-from mock_data import inventory_items, orders, demand_forecasts, backlog_items, spending_summary, monthly_spending, category_spending, recent_transactions, purchase_orders
+from mock_data import inventory_items, orders, demand_forecasts, backlog_items, spending_summary, monthly_spending, category_spending, recent_transactions, purchase_orders, restocking_orders
 
 app = FastAPI(title="Factory Inventory Management System")
 
@@ -119,6 +121,25 @@ class CreatePurchaseOrderRequest(BaseModel):
     unit_cost: float
     expected_delivery_date: str
     notes: Optional[str] = None
+
+class RestockingOrderLine(BaseModel):
+    item_sku: str
+    item_name: str
+    quantity: int
+    unit_cost: float
+    line_total: float
+
+class RestockingOrder(BaseModel):
+    id: str
+    submitted_date: str
+    expected_delivery_date: str
+    budget_used: float
+    status: str
+    lines: List[RestockingOrderLine]
+
+class CreateRestockingOrderRequest(BaseModel):
+    budget_used: float
+    lines: List[RestockingOrderLine]
 
 # API endpoints
 @app.get("/")
@@ -303,6 +324,41 @@ def get_monthly_trends():
     result = list(months.values())
     result.sort(key=lambda x: x['month'])
     return result
+
+@app.get("/api/demand/enriched")
+def get_enriched_demand():
+    """Return demand forecasts enriched with unit_cost and quantity_on_hand from inventory."""
+    inv_by_sku = {item["sku"]: item for item in inventory_items}
+    result = []
+    for forecast in demand_forecasts:
+        inv = inv_by_sku.get(forecast["item_sku"])
+        enriched = dict(forecast)
+        enriched["unit_cost"] = inv["unit_cost"] if inv else None
+        enriched["quantity_on_hand"] = inv["quantity_on_hand"] if inv else None
+        result.append(enriched)
+    return result
+
+@app.get("/api/restocking-orders", response_model=List[RestockingOrder])
+def get_restocking_orders():
+    """Return all submitted restocking orders."""
+    return restocking_orders
+
+@app.post("/api/restocking-orders", response_model=RestockingOrder, status_code=201)
+def create_restocking_order(request: CreateRestockingOrderRequest):
+    """Submit a restocking order. Stored in-memory."""
+    if not request.lines:
+        raise HTTPException(status_code=400, detail="At least one line item is required")
+    today = date.today()
+    new_order = {
+        "id": f"RST-{str(uuid.uuid4())[:8].upper()}",
+        "submitted_date": today.isoformat(),
+        "expected_delivery_date": (today + timedelta(days=7)).isoformat(),
+        "budget_used": round(request.budget_used, 2),
+        "status": "Submitted",
+        "lines": [line.dict() for line in request.lines]
+    }
+    restocking_orders.append(new_order)
+    return new_order
 
 if __name__ == "__main__":
     import uvicorn
